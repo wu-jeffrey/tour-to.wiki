@@ -17,7 +17,7 @@ We should use Context for business logic, App.js for UI logic? hm might be overc
     - But we do want a next/previous button maybe to toggle between the markers... oh and ETA... ok maybe it needs to be a sliver while collapsed.
 - I should really mock it up lol
 ![image](https://github.com/wu-jeffrey/tour-to/assets/38020792/19bf3c04-04ec-4fc7-8c62-5a593fb495c5)
-![Figma link](https://www.figma.com/design/My3UnCnzYRKOykd96DCjLK/tour-to?node-id=0-1&t=oHb3AFnJaoyrKRyK-1)
+[Figma link](https://www.figma.com/design/My3UnCnzYRKOykd96DCjLK/tour-to?node-id=0-1&t=oHb3AFnJaoyrKRyK-1)
 
 - okay cool now how do we build it
 - We should have an agnostic UI component so it's not coupled to the menu and for unit testability
