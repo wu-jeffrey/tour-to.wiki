@@ -40,8 +40,9 @@ We should use Context for business logic, App.js for UI logic? hm might be overc
 - Mostly smooth sailing
 - There is some coupling created because of the screenwidth
     - was previously rendering the map 100vw, 100vh, and thinking I could just place the sidebar ontop, since the map is draggable, that wouldn't be a problem; turns out there are some buttons and interactive elements that will get obscured. (e.g. back btn streetviewer, satellite vs terrain, etc).
-    - Didn't seem trivial to disable either with the react wrapper
+    - ~Didn't seem trivial to disable either with the react wrapper~
     - instead narrowed the map with css calc to equal the sidebar's collapsed width `(w-16 == 4rem)`
+- EDIT: It is trivial, there is a `disableDefaultUi` flag I didn't see lol. We can use that!
 
 ### Checklist
 - One small thing in the unit tests, I wanted to test only clicking the checkbox and make sure only a single event fired. I learned jest frontend has these selectors, but I couldn't find an easy way to match the checkbox only, so I added a testId to the actual component. This probably isn't best pratice but I'll live with it for now. 
