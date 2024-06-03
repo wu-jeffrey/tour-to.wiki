@@ -35,5 +35,28 @@ We should use Context for business logic, App.js for UI logic? hm might be overc
 
 - Use context hooks to get data
 
-    
+# Worklog
+### Sidebar
+- Mostly smooth sailing
+- There is some coupling created because of the screenwidth
+    - was previously rendering the map 100vw, 100vh, and thinking I could just place the sidebar ontop, since the map is draggable, that wouldn't be a problem; turns out there are some buttons and interactive elements that will get obscured. (e.g. back btn streetviewer, satellite vs terrain, etc).
+    - Didn't seem trivial to disable either with the react wrapper
+    - instead narrowed the map with css calc to equal the sidebar's collapsed width `(w-16 == 4rem)`
+
+### Checklist
+- One small thing in the unit tests, I wanted to test only clicking the checkbox and make sure only a single event fired. I learned jest frontend has these selectors, but I couldn't find an easy way to match the checkbox only, so I added a testId to the actual component. This probably isn't best pratice but I'll live with it for now. 
+
+### Overall Menu component & functionality
+- Was debating on how to store the data in "global state". I didn't want to bring redux in for overkill reasons, so went with the tried and true Context provider + hook.
+- Now, checkbox and map all have to share this data, our constraints are: 
+    1. Disable the start and end nodes
+    2. All locations must remain in the menu (disable/enable)
+    3. need somewhere to keep the `{lat/lng/name}`
+
+A. I guess if we wanted to keep concerns separate, we could have 2 arrays, one containing ALL the locations and info about them, other contains only frontend state abt which one is selected
+B. Keep them all in 1 array and mix the data layer and frontend that picks which one to visit or not
+
+I decided on B because:
+- didn't want to calculate array difference, seemed like a waste of computation. Also 
+- even though it's kinda mixing state, if this wasn't pure frontend, we might want to persist the user's actions across sessions, so that data may be stored into DB. (I was thinking I could do it in a cookie or session store but figured that's out of scope for now)
 
