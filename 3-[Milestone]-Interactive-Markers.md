@@ -84,4 +84,7 @@ NEED:
 - Also there was this [extended UI library](https://visgl.github.io/react-google-maps/examples/extended-component-library), but I'm going to do it with a raw API call and insert stuff myself for more customization. 
 - We can either use the [JS Lib](https://developers.google.com/maps/documentation/javascript/place-details?_gl=1*13977p8*_up*MQ..*_ga*MTU4ODQyODk2LjE3MTc4ODc1OTM.*_ga_NRWSTWS78N*MTcxNzg4NzU5My4xLjAuMTcxNzg4ODA2OS4wLjAuMA..#javascript) or the [raw API call](https://developers.google.com/maps/documentation/places/web-service/place-details?_gl=1*1537tup*_up*MQ..*_ga*MTU4ODQyODk2LjE3MTc4ODc1OTM.*_ga_NRWSTWS78N*MTcxNzg4NzU5My4xLjAuMTcxNzg4ODA2OS4wLjAuMA..)
 - Will play by ear, my only reasoning for the raw API call is that I want to show that I can do stuff without an SDK lol
+...jk
+- Actually extended component lib from visgl seems to wrap the google SDK. Seems like google released a custom webcomponent... Let's try that and save time. If it looks bad, then we can do raw API call. 
+
 
