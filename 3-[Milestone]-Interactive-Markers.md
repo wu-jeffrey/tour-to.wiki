@@ -80,5 +80,8 @@ NEED:
     - API layer to hit Places API, (We'll use the NEW instead of old since I tested NEW and it still works with placeID)
     - Just raw paste the info, next step we can make a carousel and organize the data
 
-
+- Hmm, on second thought, we don't need to have a setModalContent, we could just use the existing locationId in the tourcontext lol. This is a cool pattern I want to try, but having 2 places store the "currentLocation" might cause a bug in the future where they fall out of sync. Will leave the method there but won't use it.
+- Also there was this [extended UI library](https://visgl.github.io/react-google-maps/examples/extended-component-library), but I'm going to do it with a raw API call and insert stuff myself for more customization. 
+- We can either use the [JS Lib](https://developers.google.com/maps/documentation/javascript/place-details?_gl=1*13977p8*_up*MQ..*_ga*MTU4ODQyODk2LjE3MTc4ODc1OTM.*_ga_NRWSTWS78N*MTcxNzg4NzU5My4xLjAuMTcxNzg4ODA2OS4wLjAuMA..#javascript) or the [raw API call](https://developers.google.com/maps/documentation/places/web-service/place-details?_gl=1*1537tup*_up*MQ..*_ga*MTU4ODQyODk2LjE3MTc4ODc1OTM.*_ga_NRWSTWS78N*MTcxNzg4NzU5My4xLjAuMTcxNzg4ODA2OS4wLjAuMA..)
+- Will play by ear, my only reasoning for the raw API call is that I want to show that I can do stuff without an SDK lol
 
