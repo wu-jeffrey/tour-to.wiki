@@ -90,4 +90,5 @@ NEED:
 
 <img width="1191" alt="Screenshot 2024-06-08 at 7 49 20 PM" src="https://github.com/wu-jeffrey/tour-to/assets/38020792/69faba00-cc33-4a3a-98e5-552801e77580">
 
-Looks ok... but I could do this quickly lol, and this doesn't easily allow us to get the lat/lng without using their autocomplete and other input elements. Going to do the raw API call. 
+Looks ok... but I could do this quickly lol, and this doesn't easily allow us to get the lat/lng without using their autocomplete and other input elements. Going to do the raw API call. No need for carousel too, just display-flex horizontal, overflow scroll-x, forEach img gen component border-radius: 8px, make them a bit bigger so we don't need to make fullscreen feature. For details, add a bordertop and icon that flanks on the left
+
