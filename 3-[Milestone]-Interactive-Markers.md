@@ -88,4 +88,6 @@ NEED:
 ...jk
 - Actually extended component lib from visgl seems to wrap the google SDK. Seems like google released a custom webcomponent... Let's try that and save time. If it looks bad, then we can do raw API call. 
 
+<img width="1191" alt="Screenshot 2024-06-08 at 7 49 20 PM" src="https://github.com/wu-jeffrey/tour-to/assets/38020792/69faba00-cc33-4a3a-98e5-552801e77580">
 
+Looks ok... but I could do this quickly lol, and this doesn't easily allow us to get the lat/lng without using their autocomplete and other input elements. Going to do the raw API call. 
