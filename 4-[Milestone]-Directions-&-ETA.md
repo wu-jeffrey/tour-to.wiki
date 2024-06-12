@@ -670,3 +670,14 @@ GIves me:
    "status" : "OK"
 }
 ```
+
+- Oh it seems like each leg has a duration associated, interesting, so I guess we can sum that... text is in minutes with unit, looks like value is in seconds. We can sum value for a more accurate time estimate. 
+- To account for traffic I think we need to set a departure time, we can send time.now
+- cool ok, let's break this down
+
+### TODO:
+1. Create fake websocket worker to poll and get the directions data and pass it into our application (just console.log it so it's available)
+2. Use the Directions renderer in our MapWrapper and setup that so it can render stuff
+3. Consume the response from fakesocket and render it
+4. Parse out the ETA and display it (create components to show it)
+5. It's probably expensive too, can we cache a route for testing purposes? or maybe add a realtime toggle that starts the worker?
