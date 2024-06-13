@@ -681,3 +681,22 @@ GIves me:
 3. Consume the response from fakesocket and render it
 4. Parse out the ETA and display it (create components to show it)
 5. It's probably expensive too, can we cache a route for testing purposes? or maybe add a realtime toggle that starts the worker?
+
+
+# Worklog
+- Ugh, ran into CORS issues with the webWorker method. Darn
+- We'll need a proxy server to circumnavigate the CORS issue. Might as well make it a websocket. 
+- Ok, simple node.js server that polls the api, then proxies the frontend using a WS. 
+- How do we deploy? We're already using GCP, might as well continue. Our options are: 
+
+Google Cloud Run: (Fargate)
+    Pricing: $0.000024 per vCPU-second, $0.0000025 per GB-second. You pay only for the resources you use, and it can scale to zero during inactivity.
+
+Google App Engine: (EBS)
+    Pricing: Free tier includes 28 instance hours per day. Beyond that, costs are based on instance type and usage, but it can be more expensive than Cloud Run for low-usage scenarios.
+
+Google Compute Engine: (EC2)
+    Pricing: Varies based on VM type and usage. Cheapest option is using E2 micro instances with sustained use discounts, but it requires continuous operation, leading to higher baseline costs.
+
+Let's go with Fargate lol...
+
