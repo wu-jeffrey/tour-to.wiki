@@ -700,3 +700,11 @@ Google Compute Engine: (EC2)
 
 Let's go with Fargate lol...
 
+
+#### More Progress
+
+lol ok, got the WS proxy working between front and backend, ran into an issue with duplicate re-renders and thus duplication of WS creation. Used a `react.useRef` to make sure WS is only initialized once in the component, also removed the `dep` from `setLocations` in the useEffect that I think was causing this. The single init stuff is just safeguard for leaking a WS that doesn't close. 
+
+Now, ran into issues rendering the response lol, I guess I shouldn't have assumed the DirectionsService and the DirectionsServiceAPI would return the same stuff and be compatible with the DirectionsRenderer. I found this: https://github.com/googlemaps/google-maps-services-js/issues/161, going to read into it lol. Need to keep the ws functionality because that was one of the ACs, otherwise I would've made the call with both SDK objects.
+
+The solutions seem to need to import some maps objects from the gmaps SDK, exposing that on the "API" layer I have might be a bit janky, so I'll try to find another way to shim it. Also it's mentioned in some PRs, will read into those.
