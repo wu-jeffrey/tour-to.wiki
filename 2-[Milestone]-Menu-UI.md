@@ -1,3 +1,4 @@
+# PR: https://github.com/wu-jeffrey/tour-to/pull/2
 # Spec Breakdown:
 > Milestone 2: Create a Menu UI to pick and choose which markers to visit
 State TourContext -> {placesToVisit, focusedPlace}
