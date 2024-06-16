@@ -1,6 +1,6 @@
 # TourTO
 
-### Folder Structure
+## Folder Structure 📂
 ```
 .
 ├── cypress               # e2e tests [still under development]
