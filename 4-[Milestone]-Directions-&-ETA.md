@@ -708,3 +708,6 @@ lol ok, got the WS proxy working between front and backend, ran into an issue wi
 Now, ran into issues rendering the response lol, I guess I shouldn't have assumed the DirectionsService and the DirectionsServiceAPI would return the same stuff and be compatible with the DirectionsRenderer. I found this: https://github.com/googlemaps/google-maps-services-js/issues/161, going to read into it lol. Need to keep the ws functionality because that was one of the ACs, otherwise I would've made the call with both SDK objects.
 
 The solutions seem to need to import some maps objects from the gmaps SDK, exposing that on the "API" layer I have might be a bit janky, so I'll try to find another way to shim it. ~Also it's mentioned in some PRs, will read into those.~ nvm those were stale issues lol
+
+
+Oh man, had to shim an extra "request.travelMode" filed ontop of the NESW bounds and legs lol 
