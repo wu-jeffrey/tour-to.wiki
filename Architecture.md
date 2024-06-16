@@ -1,4 +1,12 @@
-# TourTO
+# TourTO Architecture
+This document's goal is to familiarize with project context and get you ramped up and contributing ASAP.
+
+## What does the app do? 🤔
+It allows users to go on a tour of Toronto's iconic landmarks.
+
+https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-bee8fec92c6e
+
+Users can choose and cycle through the locations on the left sidebar menu. Markers offer additional information, and a dynamic ETA is shown on the bottom RHS. 
 
 ## Folder Structure 📂
 ```
@@ -19,4 +27,6 @@
 │   │
 ...
 ```
+
+
 
