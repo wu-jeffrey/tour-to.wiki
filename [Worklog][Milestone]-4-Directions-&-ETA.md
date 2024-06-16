@@ -1,3 +1,6 @@
+# PR: https://github.com/wu-jeffrey/tour-to/pull/6
+
+# Spec Breakdown
 > Milestone 4: Directions; Based on the tourContext, find the path and connect all waypoints. Display the ETA from start to fin
 
 >     Will probably use the Google Maps Directions or Route API. Let's see what data this returns...
