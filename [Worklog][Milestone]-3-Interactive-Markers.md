@@ -1,3 +1,4 @@
+# PR: https://github.com/wu-jeffrey/tour-to/pull/3
 # Spec breakdown
 > Milestone 3: Interactive markers. 2 ways of interacting: 1, the menu allows you to cycle through destinations and it will "pop" the marker so it has "additional context" in a speech bubble; 2, See more will pop a modal. Modal can then be full-screened.
 
