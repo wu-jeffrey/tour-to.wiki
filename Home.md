@@ -257,3 +257,4 @@ Some things I want to improve:
    2. Make the WS server multi-tenant; the current config would need horizontal scaling since every client requires its own proxy.
    3. Avoid the brittle shim; consider rewriting the directions renderer 🤣 or finding a Node.js SDK.
    4. Add more dynamic route ETA/Travel Time. Initially wanted driving_mode directions affected by real-time traffic, but they only allow paths on the road, which didn't align with the custom markers' lat/lng. The walking_mode ETAs don't change with live info, but it lines up. Since I didn't want to even poll that much to avoid spending money, I chose walking. To make up for this, I wanted to flash a color with new polling messages, but the optimized state in context doesn't cause re-renders unless forced externally. Selecting/deselecting waypoints demonstrates that functionality for now.
+   5. Also proxy all api calls since we are exposing my api key on the frontend... lol
