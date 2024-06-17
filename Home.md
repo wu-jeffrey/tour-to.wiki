@@ -6,7 +6,26 @@ It allows users to go on a tour of Toronto's iconic landmarks.
 
 https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-bee8fec92c6e
 
-Users can choose and cycle through the locations on the left sidebar menu. Markers offer additional information, and a dynamic ETA is shown on the bottom RHS. 
+The main features are:
+1. A map that displays markers of landmarks (aka `locations`)
+2. A collapsible left sidebar menu that allows users to pick and cycle through locations they want to visit
+3. Interactive and animated markers that can open a modal with reviews, images, operating hours and more. 
+4. Dynamic ETA and travel time in the bottom RHS
+
+### 1 Map Feature 🗺️ 
+The [react-google-maps](https://visgl.github.io/react-google-maps/examples) package is used to facilitate this. 
+Look at this [PR](https://github.com/wu-jeffrey/tour-to/pull/1) and optionally [worklog 1](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-1-Get-a-Map-with-waypoints-markers-of-each-landmark.) for more context.
+
+Notably, we used AdvancedMarkers which require a `MapId` created in the Google Cloud Maps console. 
+
+### 2 Sidebar Menu Feature ⚙️
+Look at this [PR](https://github.com/wu-jeffrey/tour-to/pull/2) and optionally [worklog 2](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-2-Menu-UI) for more context.
+
+This is where the "useContext" pattern was introduced. You can read more about that [here](#how-state-is-managed)
+
+### 3 Interactive Markers w/ Location Info Feature 📍
+Look at this [PR](https://github.com/wu-jeffrey/tour-to/pull/3) and optionally [worklog 3](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-3-Interactive-Markers) for more context.
+
 
 ## Folder Structure 📂
 ```
