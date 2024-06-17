@@ -6,7 +6,10 @@ This document aims to familiarize you with the project context and get you rampe
 
 TourTO allows users to explore Toronto's iconic landmarks.
 
-https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-bee8fec92c6e
+
+
+https://github.com/wu-jeffrey/tour-to/assets/38020792/1ddf8eee-0546-48e4-8372-7fbed1d5f088
+
 
 ## Main Features
 
