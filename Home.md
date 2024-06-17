@@ -200,3 +200,13 @@ graph TD
     R[TourContext] -->|Provides| travelTimeSeconds
 
 ```
+
+### 4. How to Fetch Over the Network Data 📡
+
+To streamline our network calls I adopted a pattern that separates API calls and WebSocket initialization (network logic) from React components. This allows our components to focus solely on presentation rather than data flow or API calling. This separation of concerns allows for more atomic unit tests and facilitates component mocking. It also allows for things like the frontend caching layer for the google places api. (Note that it will cause an issue with the Operating Hours in the modal with the 24h cache expiry I set. I chose this tradeoff because simply spamming the API for 5 locations caused $75 of google maps credits to be spent 🥹 so I took this tradeoff. Also I used localStorage instead of sessionStorage for the same reason... I'm cheap). 
+
+* The `api/` folder contains the logic for API calls and WebSocket initialization. This includes:
+   * directionsWSApi.js: Handles WebSocket initialization.
+   * googlePlacesApi.js: Manages HTTP requests to the Google Places API with frontend caching.
+
+
