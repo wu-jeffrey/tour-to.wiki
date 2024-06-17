@@ -173,39 +173,37 @@ graph TD
     A[TourContextProvider] -->|Provides| B[MainMenu]
     A[TourContextProvider] -->|Provides| C[MapWrapper]
     A[TourContextProvider] -->|Provides| D[MapMarker]
-    A[TourContextProvider] -->|
-
-Provides| E[PlaceDetails]
+    A[TourContextProvider] -->|Provides| E[PlaceDetails]
     A[TourContextProvider] -->|Provides| F[TravelTime]
     
-    B[MainMenu] -->|Consumes| G[useTourContext]
-    C[MapWrapper] -->|Consumes| H[useTourContext]
-    D[MapMarker] -->|Consumes| I[useTourContext]
-    E[PlaceDetails] -->|Consumes| J[useTourContext]
-    F[TravelTime] -->|Consumes| K[useTourContext]
+    B -->|Consumes| G[useTourContext]
+    C -->|Consumes| G
+    D -->|Consumes| G
+    E -->|Consumes| G
+    F -->|Consumes| G
     
-    G[useTourContext] -->|Accesses| L[locations]
-    G[useTourContext] -->|Accesses| M[currentLocationId]
-    G[useTourContext] -->|Accesses| N[setLocations]
-    G[useTourContext] -->|Accesses| O[setCurrentLocationId]
-    
-    H[useTourContext] -->|Accesses| L[locations]
-    H[useTourContext] -->|Accesses| P[directions]
-    
-    I[useTourContext] -->|Accesses| M[currentLocationId]
-    I[useTourContext] -->|Accesses| Q[setCurrentLocationId]
-    
-    J[useTourContext] -->|Accesses| M[currentLocationId]
-    
-    K[useTourContext] -->|Accesses| R[travelTimeSeconds]
-    
-    L[TourContext] -->|Provides| locations
-    M[TourContext] -->|Provides| currentLocationId
-    N[TourContext] -->|Provides| setLocations
-    O[TourContext] -->|Provides| setCurrentLocationId
-    P[TourContext] -->|Provides| directions
-    Q[TourContext] -->|Provides| setCurrentLocationId
-    R[TourContext] -->|Provides| travelTimeSeconds
+    G -->|Accesses| L[locations]
+    G -->|Accesses| M[currentLocationId]
+    G -->|Accesses| N[setLocations]
+    G -->|Accesses| O[setCurrentLocationId]
+    G -->|Accesses| P[directions]
+    G -->|Accesses| R[travelTimeSeconds]
+
+    B -->|Accesses| L
+    B -->|Accesses| M
+    B -->|Accesses| N
+    B -->|Accesses| O
+
+    C -->|Accesses| L
+    C -->|Accesses| P
+
+    D -->|Accesses| M
+    D -->|Accesses| O
+
+    E -->|Accesses| M
+
+    F -->|Accesses| R
+
 
 ```
 
