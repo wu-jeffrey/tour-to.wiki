@@ -27,8 +27,8 @@ https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-be
 
 ### 4. Directions, ETA & Travel Time Feature
 - Displays dynamic ETA and travel time in the bottom right-hand corner.
-- Displays route between all landmarks
-- Introduces a WebSocket, addressing issues with the Google Maps API and SDK shim. Read more [here](#4-how-to-fetch-over-the-network-data-).
+- Displays routes between all landmarks.
+- Introduces a WebSocket, addressing issues with the Google Maps API and SDK shim. Read more [here](#5-proxy-server-and-google-sdk-shim-).
 - Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/4) and optionally [worklog 4](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-4-Directions-&-ETA) for more context.
 
 ## Great! How do I build stuff now? 🛠️
@@ -168,7 +168,9 @@ graph TD
     A[TourContextProvider] -->|Provides| B[MainMenu]
     A[TourContextProvider] -->|Provides| C[MapWrapper]
     A[TourContextProvider] -->|Provides| D[MapMarker]
-    A[TourContextProvider] -->|Provides| E[PlaceDetails]
+    A[TourContextProvider] -->|
+
+Provides| E[PlaceDetails]
     A[TourContextProvider] -->|Provides| F[TravelTime]
     
     B[MainMenu] -->|Consumes| G[useTourContext]
@@ -204,25 +206,19 @@ graph TD
 
 ### 4. How to Fetch Over the Network Data 📡
 
-To streamline our network calls I adopted a pattern that separates API calls and WebSocket initialization (network logic) from React components. This allows our components to focus solely on presentation rather than data flow or API calling. This separation of concerns allows for more atomic unit tests and facilitates component mocking. It also allows for things like the frontend caching layer for the google places api. (Note that it will cause an issue with the Operating Hours in the modal with the 24h cache expiry I set. I chose this tradeoff because simply spamming the API for 5 locations caused $75 of google maps credits to be spent 🥹 so I took this tradeoff. Also I used localStorage instead of sessionStorage for the same reason... I'm cheap). 
+To streamline our network calls, we adopted a pattern that separates API calls and WebSocket initialization (network logic) from React components. This allows our components to focus solely on presentation rather than data flow or API calling. This separation of concerns allows for more atomic unit tests and facilitates component mocking. It also allows for a frontend caching layer for the Google Places API. Note that it will cause an issue with the operating hours in the modal with the 24-hour cache expiry I set. I chose this tradeoff because spamming the API for 5 locations caused $75 of Google Maps credits to be spent, so I took this tradeoff. Also, I used localStorage instead of sessionStorage for the same reason.
 
 * The `api/` folder contains the logic for API calls and WebSocket initialization. This includes:
-   * directionsWSApi.js: Handles WebSocket initialization.
-   * googlePlacesApi.js: Manages HTTP requests to the Google Places API with frontend caching.
+   * `directionsWSApi.js`: Handles WebSocket initialization.
+   * `googlePlacesApi.js`: Manages HTTP requests to the Google Places API with frontend caching.
 
+### 5. Proxy Server and Google SDK Shim 😵‍💫
 
-### 5. proxy-server and google SDK shim 😵‍💫
-The google SDK is included in `react-google-maps` and can be accessed using the `useMapsLibrary(...)` hook. To display the directions between waypoints, there is the `DirectionsService` and `DirectionsRenderer`. Passing the output of the former directly into the latter will effortlessly render a path on the map. 
+The Google SDK is included in `react-google-maps` and can be accessed using the `useMapsLibrary(...)` hook. To display the directions between waypoints, use the `DirectionsService` and `DirectionsRenderer`. Passing the output of the former directly into the latter will effortlessly render a path on the map.
 
-However, because I wanted to mimic a websocket connection, I tried calling the Directions API to get the object inside a web worker. I thought this was fitting as it lived outside the react app on the main thread, and communicated with it using duplex messages. Lo and behold, I ran into CORS error (I was surprised this didn't happen for the Places API lol, but I guess directions would be a more expensive operation and also might give away sensitive user info). Okay. I still wanted to mimic a websocket... but since we could use a proxy server to get around CORS (since we just have to take the call off the browser), I might as well just make a proxy websocket server!
+However, because I wanted to mimic a WebSocket connection, I tried calling the Directions API to get the object inside a web worker. I thought this was fitting as it lived outside the React app on the main thread and communicated with it using duplex messages. I ran into a CORS error (I was surprised this didn't happen for the Places API, but I guess directions would be a more expensive operation and also might give away sensitive user info). Since we could use a proxy server to get around CORS (taking the call off the browser), I decided to create a proxy WebSocket server.
 
-This is when I found out the google Directions SDK and Directions API respond with slightly different objects. Yippee... Passing in the response from the API resulted in a whole bunch of archaic errors. I found some people with a [similar issue](https://github.com/googlemaps/google-maps-services-js/issues/161), which gave me a different error, nice! It claimed:
-
-```
-c.request.travelMode is undefined
-```
-
-So I created it and it magically started working! See it [here](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/proxy-server/index.js#L37-L55).
+This is when I found out the Google Directions SDK and Directions API respond with slightly different objects. Passing the response from the API resulted in several errors. After some research, I found a [similar issue](https://github.com/googlemaps/google-maps-services-js/issues/161), which gave me a different error claiming `c.request.travelMode is undefined`. I created it, and it started working! See it [here](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/proxy-server/index.js#L37-L55).
 
 ```mermaid
 sequenceDiagram
