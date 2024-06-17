@@ -243,3 +243,17 @@ sequenceDiagram
 
     Note over WebSocketProxyServer: WebSocket server polls Google Maps API periodically
 ```
+
+## Future Enhancements 🤖
+
+Some things I want to improve:
+
+1. **Cypress Integration**: Add E2E tests to mimic user flow based on the demo.
+2. **Testing Directory**: Combine unit and E2E tests outside `src/`. Need to dig deeper into why Jest isn't detecting files. Also, add more test cases to cover missing code paths.
+3. **Places Data Caching**: Find a better solution for the 24h front-end cache for Places data. We could save the lat/lng on the frontend like initially or create our own DB since this data rarely changes.
+4. **Remove `data-testid`**: Remove `data-testid` from components. It feels hacky, although I saw it in "production" in a react-google-maps example and got excited 😅.
+5. **Proxy-Server Improvements**:
+   1. Implement `wss` (secure WebSocket) with auth and HTTPS. Also, find a better way than polling to save money on Directions API.
+   2. Make the WS server multi-tenant; the current config would need horizontal scaling since every client requires its own proxy.
+   3. Avoid the brittle shim; consider rewriting the directions renderer 🤣 or finding a Node.js SDK.
+   4. Add more dynamic route ETA/Travel Time. Initially wanted driving_mode directions affected by real-time traffic, but they only allow paths on the road, which didn't align with the custom markers' lat/lng. The walking_mode ETAs don't change with live info, but it lines up. Since I didn't want to even poll that much to avoid spending money, I chose walking. To make up for this, I wanted to flash a color with new polling messages, but the optimized state in context doesn't cause re-renders unless forced externally. Selecting/deselecting waypoints demonstrates that functionality for now.
