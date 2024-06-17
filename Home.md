@@ -2,7 +2,7 @@
 
 This document aims to familiarize you with the project context and get you ramped up and contributing ASAP. For deeper context, refer to PR descriptions and commit messages. Use `git blame` for insights into the code development process.
 
-Demo: https://tour-to.firebaseapp.com/ (Frontend only directions, ETA & Travel Time don't work, see video below to see what they should look like)
+Demo: https://tour-to.firebaseapp.com/ (Frontend only -- directions, ETA & Travel Time don't work, see video below to see what they should look like)
 
 ## What does the app do? 🤔
 
