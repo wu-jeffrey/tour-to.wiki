@@ -130,6 +130,7 @@ The `ModalContext` provides modal-related data and functions, including:
 - **closeModal**: Function to close the modal.
 - **setModalContent**: Function to set the modal content.
 
+Here's a diagram showing how the data flows between the ModalContextProvider and components
 ```mermaid
 graph TD
     A[ModalContextProvider] -->|Provides| B[App]
@@ -163,6 +164,7 @@ The `TourContext` provides tour-related data and functions, including:
 - **travelTimeSeconds**: Total travel time between locations in seconds.
 - **setLocations, setCurrentLocationId, setDirections, setTravelTimeSeconds**: Functions to update the respective states.
 
+Here's a diagram showing how the data flows between the TourContextProvider and components
 ```mermaid
 graph TD
     A[TourContextProvider] -->|Provides| B[MainMenu]
@@ -218,8 +220,9 @@ The Google SDK is included in `react-google-maps` and can be accessed using the 
 
 However, because I wanted to mimic a WebSocket connection, I tried calling the Directions API to get the object inside a web worker. I thought this was fitting as it lived outside the React app on the main thread and communicated with it using duplex messages. I ran into a CORS error (I was surprised this didn't happen for the Places API, but I guess directions would be a more expensive operation and also might give away sensitive user info). Since we could use a proxy server to get around CORS (taking the call off the browser), I decided to create a proxy WebSocket server.
 
-This is when I found out the Google Directions SDK and Directions API respond with slightly different objects. Passing the response from the API resulted in several errors. After some research, I found a [similar issue](https://github.com/googlemaps/google-maps-services-js/issues/161), which gave me a different error claiming `c.request.travelMode is undefined`. I created it, and it started working! See it [here](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/proxy-server/index.js#L37-L55).
+This is when I found out the Google Directions SDK and Directions API respond with slightly different objects. Passing the response from the API resulted in several errors. After some research, I found a [similar issue](https://github.com/googlemaps/google-maps-services-js/issues/161), which gave me a different error claiming `c.request.travelMode is undefined`. I created it, and it started working! See the shim [here](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/proxy-server/index.js#L37-L55).
 
+Here is a timing diagram outlining the data flow
 ```mermaid
 sequenceDiagram
     participant Browser
