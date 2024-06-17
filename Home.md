@@ -17,7 +17,7 @@ https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-be
 
 ### 2. Sidebar Menu Feature ⚙️
 - Collapsible left sidebar menu for selecting and cycling through locations.
-- Implements the `useContext` pattern. Read more [here](#how-state-is-managed).
+- Implements the `useContext` pattern. Read more [here](#3-how-state-is-managed-).
 - Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/2) and optionally [worklog 2](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-2-Menu-UI) for more context.
 
 ### 3. Interactive Markers w/ Location Info Feature 📍
