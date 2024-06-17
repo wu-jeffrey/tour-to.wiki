@@ -32,7 +32,7 @@ https://github.com/wu-jeffrey/tour-to/assets/38020792/1ddf8eee-0546-48e4-8372-7f
 - Displays dynamic ETA and travel time in the bottom right-hand corner.
 - Displays routes between all landmarks.
 - Introduces a WebSocket, addressing issues with the Google Maps API and SDK shim. Read more [here](#5-proxy-server-and-google-sdk-shim-).
-- Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/4) and optionally [worklog 4](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-4-Directions-&-ETA) for more context.
+- Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/6) and optionally [worklog 4](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-4-Directions-&-ETA) for more context.
 
 ## Great! How do I build stuff now? 🛠️
 
