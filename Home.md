@@ -120,28 +120,6 @@ The `useContext` pattern in React allows for efficient state and function sharin
 
 The `<DataProviders/>` are created in `index.js` ([src](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/src/index.js)). This allows hooks to be used everywhere inside the App's descendants, including itself. Tour and Modal context provide domain-specific and presentation logic respectively, which should be kept distinct because they serve different purposes. They are good candidates for the `useContext` pattern because they contain information that might need to be known by distantly related components (e.g., two buttons that are distantly related might need to trigger the modal).
 
-#### TourContext
-
-The `TourContext` provides tour-related data and functions, including:
-- **locations**: Array of place objects with details such as id, latitude, longitude, name, and address.
-- **currentLocationId**: The ID of the currently selected location.
-- **directions**: Directions data between locations.
-- **travelTimeSeconds**: Total travel time between locations in seconds.
-- **setLocations, setCurrentLocationId, setDirections, setTravelTimeSeconds**: Functions to update the respective states.
-
-```javascript
-const value = {
-  locations,
-  setLocations,
-  currentLocationId,
-  setCurrentLocationId,
-  directions,
-  setDirections,
-  travelTimeSeconds,
-  setTravelTimeSeconds,
-};
-```
-
 #### ModalContext
 
 The `ModalContext` provides modal-related data and functions, including:
@@ -151,12 +129,74 @@ The `ModalContext` provides modal-related data and functions, including:
 - **closeModal**: Function to close the modal.
 - **setModalContent**: Function to set the modal content.
 
-```javascript
-const value = {
-  isOpen,
-  openModal,
-  closeModal,
-  modalContent,
-  setModalContent,
-};
+```mermaid
+graph TD
+    A[ModalContextProvider] -->|Provides| B[App]
+    A[ModalContextProvider] -->|Provides| C[MapMarker]
+    
+    B[App] -->|Consumes| D[useModalContext]
+    C[MapMarker] -->|Consumes| E[useModalContext]
+    
+    D[useModalContext] -->|Accesses| F[ModalContext]
+    E[useModalContext] -->|Accesses| F[ModalContext]
+    
+    F[ModalContext] -->|Provides| G[isOpen]
+    F[ModalContext] -->|Provides| H[openModal]
+    F[ModalContext] -->|Provides| I[closeModal]
+    F[ModalContext] -->|Provides| J[modalContent]
+    F[ModalContext] -->|Provides| K[setModalContent]
+    
+    B[App] -->|Accesses| G[isOpen]
+    B[App] -->|Accesses| I[closeModal]
+    
+    C[MapMarker] -->|Accesses| H[openModal]
+
+```
+
+#### TourContext
+
+The `TourContext` provides tour-related data and functions, including:
+- **locations**: Array of place objects with details such as id, latitude, longitude, name, and address.
+- **currentLocationId**: The ID of the currently selected location.
+- **directions**: Directions data between locations.
+- **travelTimeSeconds**: Total travel time between locations in seconds.
+- **setLocations, setCurrentLocationId, setDirections, setTravelTimeSeconds**: Functions to update the respective states.
+
+```mermaid
+graph TD
+    A[TourContextProvider] -->|Provides| B[MainMenu]
+    A[TourContextProvider] -->|Provides| C[MapWrapper]
+    A[TourContextProvider] -->|Provides| D[MapMarker]
+    A[TourContextProvider] -->|Provides| E[PlaceDetails]
+    A[TourContextProvider] -->|Provides| F[TravelTime]
+    
+    B[MainMenu] -->|Consumes| G[useTourContext]
+    C[MapWrapper] -->|Consumes| H[useTourContext]
+    D[MapMarker] -->|Consumes| I[useTourContext]
+    E[PlaceDetails] -->|Consumes| J[useTourContext]
+    F[TravelTime] -->|Consumes| K[useTourContext]
+    
+    G[useTourContext] -->|Accesses| L[locations]
+    G[useTourContext] -->|Accesses| M[currentLocationId]
+    G[useTourContext] -->|Accesses| N[setLocations]
+    G[useTourContext] -->|Accesses| O[setCurrentLocationId]
+    
+    H[useTourContext] -->|Accesses| L[locations]
+    H[useTourContext] -->|Accesses| P[directions]
+    
+    I[useTourContext] -->|Accesses| M[currentLocationId]
+    I[useTourContext] -->|Accesses| Q[setCurrentLocationId]
+    
+    J[useTourContext] -->|Accesses| M[currentLocationId]
+    
+    K[useTourContext] -->|Accesses| R[travelTimeSeconds]
+    
+    L[TourContext] -->|Provides| locations
+    M[TourContext] -->|Provides| currentLocationId
+    N[TourContext] -->|Provides| setLocations
+    O[TourContext] -->|Provides| setCurrentLocationId
+    P[TourContext] -->|Provides| directions
+    Q[TourContext] -->|Provides| setCurrentLocationId
+    R[TourContext] -->|Provides| travelTimeSeconds
+
 ```
