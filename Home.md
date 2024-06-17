@@ -212,4 +212,35 @@ To streamline our network calls I adopted a pattern that separates API calls and
 
 
 ### 5. proxy-server and google SDK shim 😵‍💫
-The google SDK is included in `react-google-maps` and can be accessed using the `useMapsLibrary(...)` hook. For the 
+The google SDK is included in `react-google-maps` and can be accessed using the `useMapsLibrary(...)` hook. To display the directions between waypoints, there is the `DirectionsService` and `DirectionsRenderer`. Passing the output of the former directly into the latter will effortlessly render a path on the map. 
+
+However, because I wanted to mimic a websocket connection, I tried calling the Directions API to get the object inside a web worker. I thought this was fitting as it lived outside the react app on the main thread, and communicated with it using duplex messages. Lo and behold, I ran into CORS error (I was surprised this didn't happen for the Places API lol, but I guess directions would be a more expensive operation and also might give away sensitive user info). Okay. I still wanted to mimic a websocket... but since we could use a proxy server to get around CORS (since we just have to take the call off the browser), I might as well just make a proxy websocket server!
+
+This is when I found out the google Directions SDK and Directions API respond with slightly different objects. Yippee... Passing in the response from the API resulted in a whole bunch of archaic errors. I found some people with a [similar issue](https://github.com/googlemaps/google-maps-services-js/issues/161), which gave me a different error, nice! It claimed:
+
+```
+c.request.travelMode is undefined
+```
+
+So I created it and it magically started working! See it [here](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/proxy-server/index.js#L37-L55).
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant ReactApp
+    participant WebSocketProxyServer
+    participant GoogleMapsDirectionsAPI
+
+    Browser->>ReactApp: User interacts with the map
+    ReactApp->>WebSocketProxyServer: Initialize WebSocket connection
+    WebSocketProxyServer->>ReactApp: WebSocket connection established
+
+    ReactApp->>WebSocketProxyServer: Send directions request (origin, destination, waypoints)
+    WebSocketProxyServer->>GoogleMapsDirectionsAPI: Fetch directions using API call
+    GoogleMapsDirectionsAPI->>WebSocketProxyServer: Return directions response
+    WebSocketProxyServer->>ReactApp: Send directions data through WebSocket
+
+    ReactApp->>Browser: Render directions on the map
+
+    Note over WebSocketProxyServer: WebSocket server polls Google Maps API periodically
+```
