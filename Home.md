@@ -22,12 +22,13 @@ https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-be
 
 ### 3. Interactive Markers w/ Location Info Feature 📍
 - Interactive, animated markers that open a modal with reviews, images, operating hours, and more.
-- Extracts API calls into a separate layer. Read more [here](#network-call-layer).
+- Extracts API calls into a separate layer. Read more [here](#4-how-to-fetch-over-the-network-data-).
 - Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/3) and optionally [worklog 3](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-3-Interactive-Markers) for more context.
 
-### 4. ETA & Travel Time Feature
+### 4. Directions, ETA & Travel Time Feature
 - Displays dynamic ETA and travel time in the bottom right-hand corner.
-- Introduces a WebSocket, addressing issues with the Google Maps API and SDK shim. Read more [here](#websocket-and-gmaps-shim).
+- Displays route between all landmarks
+- Introduces a WebSocket, addressing issues with the Google Maps API and SDK shim. Read more [here](#4-how-to-fetch-over-the-network-data-).
 - Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/4) and optionally [worklog 4](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-4-Directions-&-ETA) for more context.
 
 ## Great! How do I build stuff now? 🛠️
@@ -210,3 +211,5 @@ To streamline our network calls I adopted a pattern that separates API calls and
    * googlePlacesApi.js: Manages HTTP requests to the Google Places API with frontend caching.
 
 
+### 5. proxy-server and google SDK shim 😵‍💫
+The google SDK is included in `react-google-maps` and can be accessed using the `useMapsLibrary(...)` hook. For the 
