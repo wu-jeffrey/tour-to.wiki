@@ -6,7 +6,7 @@ This document aims to familiarize you with the project context and get you rampe
 
 TourTO allows users to explore Toronto's iconic landmarks.
 
-[TourTO Demo](https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-bee8fec92c6e)
+https://github.com/wu-jeffrey/tour-to/assets/38020792/fcdcf5e3-b7cf-4266-8480-bee8fec92c6e
 
 ## Main Features
 
@@ -30,7 +30,9 @@ TourTO allows users to explore Toronto's iconic landmarks.
 - Introduces a WebSocket, addressing issues with the Google Maps API and SDK shim. Read more [here](#websocket-and-gmaps-shim).
 - Refer to this [PR](https://github.com/wu-jeffrey/tour-to/pull/4) and optionally [worklog 4](https://github.com/wu-jeffrey/tour-to/wiki/%5BWorklog%5D%5BMilestone%5D-4-Directions-&-ETA) for more context.
 
-## Folder Structure 📂
+## Great! How do I build stuff now? 🛠️
+
+### 1. Folder Structure 📂
 
 ```
 .
@@ -48,4 +50,113 @@ TourTO allows users to explore Toronto's iconic landmarks.
 │   │   └── ui            # Standalone UI components [business logic agnostic, easier to swap UI kits or share for consistency]
 │   ├── context           # State management hooks [handle business logic and data flow, leaving presentation to components]
 │   └── ...
+```
+
+### 2. Adding Things ➕
+
+- Determine if your new React component deals with domain-specific information or if it should be a general UI element. This determines if it should go in `components/` or `components/ui`.
+- Create your component in the appropriate directory and start coding! If you need help with React, refer to [this guide](https://react.dev/).
+
+### 3. How State is Managed 💾
+
+The `useContext` pattern in React allows for efficient state and function sharing across multiple components without prop drilling. It involves creating a context, providing the context to a tree of components, and consuming the context within those components.
+
+#### Steps
+1. **Create Context**: Use `createContext` to create a context object.
+2. **Provider Component**: Create a provider component that uses the context's provider to supply state and functions.
+3. **Consume Context**: Use `useContext` to access the context in any component within the provider's tree.
+
+#### MyContext Example
+
+1. **Creating Context**:
+   ```javascript
+   import React, { createContext, useContext, useState } from 'react';
+
+   const MyContext = createContext();
+   ```
+
+2. **Provider Component**:
+   ```javascript
+   const MyProvider = ({ children }) => {
+     const [myState, setMyState] = useState([]);
+     const [selectedItem, setSelectedItem] = useState(null);
+
+     const addItem = (item) => setMyState([...myState, item]);
+     const selectItem = (item) => setSelectedItem(item);
+
+     return (
+       <MyContext.Provider value={{ myState, addItem, selectedItem, selectItem }}>
+         {children}
+       </MyContext.Provider>
+     );
+   };
+
+   export { MyProvider, MyContext };
+   ```
+
+3. **Consuming Context**:
+   ```javascript
+   import React from 'react';
+   import { MyContext } from './MyProvider';
+
+   const MyList = () => {
+     const { myState, selectItem } = useContext(MyContext);
+
+     return (
+       <ul>
+         {myState.map((item, index) => (
+           <li key={index} onClick={() => selectItem(item)}>
+             {item}
+           </li>
+         ))}
+       </ul>
+     );
+   };
+
+   export default MyList;
+   ```
+
+### Data Types in Tour and Modal Contexts
+
+The `<DataProviders/>` are created in `index.js` ([src](https://github.com/wu-jeffrey/tour-to/blob/111af3731dbcb36489a6c0c51df0b0271deaa2e8/src/index.js)). This allows hooks to be used everywhere inside the App's descendants, including itself. Tour and Modal context provide domain-specific and presentation logic respectively, which should be kept distinct because they serve different purposes. They are good candidates for the `useContext` pattern because they contain information that might need to be known by distantly related components (e.g., two buttons that are distantly related might need to trigger the modal).
+
+#### TourContext
+
+The `TourContext` provides tour-related data and functions, including:
+- **locations**: Array of place objects with details such as id, latitude, longitude, name, and address.
+- **currentLocationId**: The ID of the currently selected location.
+- **directions**: Directions data between locations.
+- **travelTimeSeconds**: Total travel time between locations in seconds.
+- **setLocations, setCurrentLocationId, setDirections, setTravelTimeSeconds**: Functions to update the respective states.
+
+```javascript
+const value = {
+  locations,
+  setLocations,
+  currentLocationId,
+  setCurrentLocationId,
+  directions,
+  setDirections,
+  travelTimeSeconds,
+  setTravelTimeSeconds,
+};
+```
+
+#### ModalContext
+
+The `ModalContext` provides modal-related data and functions, including:
+- **isOpen**: Boolean indicating if the modal is open.
+- **modalContent**: The content to be displayed in the modal.
+- **openModal**: Function to open the modal.
+- **closeModal**: Function to close the modal.
+- **setModalContent**: Function to set the modal content.
+
+```javascript
+const value = {
+  isOpen,
+  openModal,
+  closeModal,
+  modalContent,
+  setModalContent,
+};
 ```
